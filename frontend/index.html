@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titanic Survival Predictor</title>
+  <meta name="description" content="A practice machine learning app that predicts survival for a Titanic passenger profile.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">North Atlantic, 1912</span>
+    <span id="apiStatus" class="status" data-state="checking" role="status">Checking API…</span>
+  </header>
+
+  <section class="sea" id="sea" aria-hidden="true">
+    <div class="stars"></div>
+    <svg class="ship" viewBox="0 0 600 190">
+      <g class="smoke" fill="#8fa3b8" opacity=".25">
+        <ellipse cx="205" cy="24" rx="34" ry="8"/><ellipse cx="285" cy="20" rx="38" ry="9"/>
+        <ellipse cx="365" cy="26" rx="30" ry="7"/>
+      </g>
+      <path d="M85 108V22M520 108V34" stroke="#c9a45c" stroke-width="2"/>
+      <g fill="#c8793f">
+        <path d="M168 94l10-52h24l-8 52zM238 94l10-52h24l-8 52zM308 94l10-52h24l-8 52zM378 94l10-52h24l-8 52z"/>
+      </g>
+      <path fill="#03080f" d="M177 49l1-7h24l-1 7zM247 49l1-7h24l-1 7zM317 49l1-7h24l-1 7zM387 49l1-7h24l-1 7z"/>
+      <path fill="#e6dfcc" d="M135 94h325v20H135zM110 112h390v16H110z"/>
+      <path fill="#03080f" d="M30 124h545l-30 48H65z"/>
+      <path stroke="#9e3f2c" stroke-width="9" d="M58 165h492"/>
+      <g stroke="#f2c76b" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 13">
+        <path d="M148 104h300M122 120h365M75 141h470"/>
+      </g>
+    </svg>
+    <div class="water"></div>
+  </section>
+
+  <main>
+    <div class="intro">
+      <h1>Would this passenger survive?</h1>
+      <p>Enter a passenger's details. A machine learning model will make a prediction.</p>
+    </div>
+
+    <form id="passengerForm" class="ticket" novalidate>
+      <div class="ticket-main">
+        <h2>Passenger ticket</h2>
+
+        <fieldset>
+          <legend>Passenger class</legend>
+          <div class="choices">
+            <label><input type="radio" name="pclass" value="1" required><span>1st</span></label>
+            <label><input type="radio" name="pclass" value="2"><span>2nd</span></label>
+            <label><input type="radio" name="pclass" value="3"><span>3rd</span></label>
+          </div>
+          <small class="error" data-for="pclass"></small>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sex</legend>
+          <div class="choices">
+            <label><input type="radio" name="sex" value="female" required><span>Female</span></label>
+            <label><input type="radio" name="sex" value="male"><span>Male</span></label>
+          </div>
+          <small class="error" data-for="sex"></small>
+        </fieldset>
+
+        <div class="grid">
+          <div>
+            <label for="age">Age in years</label>
+            <input id="age" name="age" type="number" min="1" max="79" step="1" required inputmode="numeric" placeholder="1 to 79">
+            <small class="error" data-for="age"></small>
+          </div>
+          <div>
+            <label for="family_size">Family size</label>
+            <input id="family_size" name="family_size" type="number" min="1" max="9" step="1" required inputmode="numeric" placeholder="1 to 9">
+            <small class="error" data-for="family_size"></small>
+          </div>
+          <div>
+            <label for="fare">Ticket fare (£)</label>
+            <input id="fare" name="fare" type="number" min="0.01" max="499.99" step="any" required inputmode="decimal" placeholder="For example, 32.50">
+            <small class="error" data-for="fare"></small>
+          </div>
+          <div>
+            <label for="embarked">Boarding port</label>
+            <select id="embarked" name="embarked" required>
+              <option value="">Choose a port</option>
+              <option value="S">Southampton</option>
+              <option value="C">Cherbourg</option>
+              <option value="Q">Queenstown</option>
+            </select>
+            <small class="error" data-for="embarked"></small>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="predictBtn">Predict survival</button>
+          <button type="button" id="sampleBtn" class="quiet">Fill sample passenger</button>
+          <button type="reset" class="quiet">Clear form</button>
+        </div>
+      </div>
+
+      <aside class="stub" aria-live="polite">
+        <div id="result" data-state="empty">
+          <p class="stamp" id="resultTitle">Awaiting passenger</p>
+          <p id="resultText">Complete the ticket, then select Predict survival.</p>
+          <div id="chance" hidden>
+            <label for="meter">Model's survival probability: <b id="chanceValue"></b></label>
+            <meter id="meter" min="0" max="1"></meter>
+          </div>
+        </div>
+      </aside>
+    </form>
+
+    <p class="note">This is a learning project. A prediction is a pattern learned from data, not a historical fact about a person.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
