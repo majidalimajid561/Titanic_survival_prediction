@@ -14,6 +14,7 @@ app.add_middleware(
     allow_origins=[
         "http://127.0.0.1:5500",
         "http://localhost:5500",
+        "https://titanicsurvivalprediction-frontend.vercel.app"
         # add your live frontend URL here later (no "/" at the end)
     ],
     allow_credentials=False,

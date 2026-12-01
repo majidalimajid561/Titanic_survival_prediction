@@ -1,5 +1,5 @@
 // ===== Settings: change API_BASE after you deploy the backend =====
-const API_BASE = "http://127.0.0.1:8000";   // no "/" at the end
+const API_BASE = "https://titanic-survival-prediction-sooty.vercel.app";   // no "/" at the end
 const PREDICT_URL = `${API_BASE}/predict`;
 const HEALTH_URL = `${API_BASE}/health`;
 const REQUEST_TIMEOUT_MS = 60000;
